@@ -1,0 +1,17 @@
+vllm==0.33.0
+torch==2.14.0
+transformers==5.20.2
+sentence-transformers==6.3.0
+numpy==2.3.5
+scikit-learn==1.9.1
+networkx==3.7
+peft==0.21.3
+trl==1.18.0
+datasets==5.2.0
+accelerate==1.16.0
+scipy==1.18.1
+tqdm==4.70.1
+openai==3.52.0
+python-igraph==1.0.0
+matplotlib
+huggingface_hub

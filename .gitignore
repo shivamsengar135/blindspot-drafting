@@ -1,0 +1,21 @@
+# Never commit the manuscript or experiment outputs
+paper/
+runs/
+*.pdf
+*.tex
+*.bib
+*.zip
+*.jpg
+*.png
+# Python / environments
+__pycache__/
+*.pyc
+.venv/
+venvs/
+# job queue state
+jobs/*.done
+jobs/*.fail
+jobs/STOP
+# secrets
+*api_key*.txt
+.env
