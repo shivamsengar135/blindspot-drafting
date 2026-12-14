@@ -21,10 +21,14 @@ fig, ax = plt.subplots(figsize=(4.6, 3.2))
 xs = [v[0] for v in PTS.values()]
 ys = [v[1] for v in PTS.values()]
 ax.scatter(xs, ys, s=46, color=MARK, edgecolor="white", linewidth=1.5, zorder=2)
-off = {"Qwen2.5-7B": (-62, -14), "Qwen2.5-14B": (-40, -14), "Granite-4.2-8B": (-50, 8), "Falcon3-7B": (6, 4),
+off = {"Qwen2.5-7B": (-62, -14), "Qwen2.5-14B": (-24, 8), "Granite-4.2-8B": (-50, 8), "Falcon3-7B": (6, 4),
        "OLMo-3-7B": (6, 4)}
 for name, (x, y) in PTS.items():
     ax.annotate(name, (x, y), xytext=off.get(name, (6, 4)), textcoords="offset points", fontsize=8, color=INK)
+# held-out seventh reader (job 70, run after all choices were fixed): reader 52.6/26.5/55.9, gain -0.5/+1.0/-0.1
+HX, HY = (52.6 + 26.5 + 55.9) / 3, (-0.5 + 1.0 - 0.1) / 3
+ax.scatter([HX], [HY], s=46, facecolor="white", edgecolor=MARK, linewidth=1.5, zorder=3)
+ax.annotate("Qwen3-8B (held out)", (HX, HY), xytext=(-48, -16), textcoords="offset points", fontsize=8, color=INK)
 ax.axhline(0, color=MUTED, lw=0.8, ls=":")
 ax.set_xlabel("Mean reader EM (%)", color=INK)
 ax.set_ylabel("Mean EM gain over Abstain2Draft (pts)", color=INK)

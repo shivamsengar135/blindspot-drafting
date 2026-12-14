@@ -16,6 +16,7 @@ ap.add_argument("--port", type=int, default=8011)
 ap.add_argument("--model", default="Qwen/Qwen2.5-7B-Instruct")
 ap.add_argument("--mode", default="hybrid")
 ap.add_argument("--conc", type=int, default=16)
+ap.add_argument("--par", type=int, default=2, help="documents indexed in parallel (LightRAG max_parallel_insert)")
 a = ap.parse_args()
 
 from lightrag import LightRAG, QueryParam
@@ -43,7 +44,7 @@ async def embed(texts):
 
 
 async def main():
-    rag = LightRAG(working_dir=WD, llm_model_func=llm, llm_model_name=a.model, llm_model_max_async=a.conc,
+    rag = LightRAG(working_dir=WD, llm_model_func=llm, llm_model_name=a.model, llm_model_max_async=a.conc, max_parallel_insert=a.par,
                    embedding_func=EmbeddingFunc(embedding_dim=768, max_token_size=512, func=embed))
     await rag.initialize_storages()
     try:

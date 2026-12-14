@@ -12,6 +12,10 @@ from specpath.metrics import em
 READERS = {"Mistral-7B": "runs/r2/results", "OLMo-3-7B": "runs/rd_olmo3_7b/results",
            "Falcon3-7B": "runs/rd_falcon3_7b/results", "Qwen2.5-7B": "runs/results",
            "Granite-4.2-8B": "runs/rd_granite42_8b_long/results", "Qwen2.5-14B": "runs/rd_qwen25_14b/results"}
+import os  # noqa: E402
+
+if os.environ.get("WITH_QWEN3"):  # seventh reader (job 70); off by default so old outputs reproduce
+    READERS["Qwen3-8B"] = "runs/rd_qwen3_8b/results"
 GRID = [(k, j) for k in (1, 2, 3) for j in (0, 1, 2)]
 
 

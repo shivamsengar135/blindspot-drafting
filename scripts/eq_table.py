@@ -12,6 +12,9 @@ from specpath.metrics import acc, em, f1
 READERS = {"Mistral-7B": "runs/r2/results", "OLMo-3-7B": "runs/rd_olmo3_7b/results",
            "Falcon3-7B": "runs/rd_falcon3_7b/results", "Qwen2.5-7B": "runs/results",
            "Granite-4.2-8B": "runs/rd_granite42_8b_long/results", "Qwen2.5-14B": "runs/rd_qwen25_14b/results"}
+if os.environ.get("WITH_QWEN3"):  # seventh reader (job 70); off by default so old outputs reproduce
+    READERS = {"Qwen3-8B": "runs/rd_qwen3_8b/results"} if os.environ.get("WITH_QWEN3") == "only" else \
+        {**READERS, "Qwen3-8B": "runs/rd_qwen3_8b/results"}
 W = (1, 1, 1, 1.5)
 GRID = [(k, j, m) for k in (1, 2, 3, 4, 99) for j in (0, 1, 2, 4) for m in ("cot", "a2d")]
 P = lambda v: 100 * sum(v) / len(v)

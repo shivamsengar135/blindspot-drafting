@@ -7,7 +7,8 @@ from specpath.metrics import em, normalize
 READERS = {"Granite-4.2-8B": "runs/rd_granite42_8b_long/results", "Granite-4.2-8B-384": "runs/rd_granite42_8b/results",
 "Mistral-7B": "runs/r2/results",
            "OLMo-3-7B": "runs/rd_olmo3_7b/results", "Falcon3-7B": "runs/rd_falcon3_7b/results",
-           "Qwen2.5-7B": "runs/results", "Qwen2.5-14B": "runs/rd_qwen25_14b/results"}
+           "Qwen2.5-7B": "runs/results", "Qwen2.5-14B": "runs/rd_qwen25_14b/results",
+           "Qwen3-8B": "runs/rd_qwen3_8b/results"}  # seventh reader (job 70); select with an argument
 
 
 def stats(tag):
