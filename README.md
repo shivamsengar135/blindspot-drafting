@@ -1,6 +1,6 @@
 # BlindSpot Drafting (BSD)
 
-Code for **BlindSpot Drafting: Agreement-Gated Small Drafters that Correct Retrieval-Augmented Readers, and When They Help** (manuscript under review).
+Code for **BlindSpot Drafting: When and How Small Drafters Help Retrieval-Augmented Readers** (manuscript under review).
 
 A distilled 3B *drafter* writes several short answers to a multi-hop question, each from a different subset of the retrieved evidence. The 7B–14B RAG *reader* then picks among its own answer and the drafts with one multiple-choice chain-of-thought (MC-CoT) call. An **agreement gate** decides whether that pick may overrule the reader: with the frozen global rule (k, j) = (1, 0), a non-abstaining reader is overruled only if at least one draft supports the pick and no draft agrees with the reader. We also study *when* drafting helps (blind-spot rescue and echo rates), cross-family and pooled drafters, and equal-compute baselines (self-consistency, self-drafting, and SC + BSD).
 
@@ -37,6 +37,40 @@ All models are open and ungated on the Hugging Face Hub (Qwen2.5-3B/7B/14B-AWQ, 
 8. **Graph-RAG baselines** (official HippoRAG 2 and PropRAG, unmodified except the documented patches): `scripts/hippo_patch.sh`, `scripts/proprag_patch.sh`, `scripts/baseline_patch*.sh`, `run_proprag.sh`.
 
 Every selection rule and hyperparameter is fixed on the development splits (`*_300_o1000`); test splits (`*_1000`) are evaluated once per configuration.
+
+## Baseline patches
+
+The official HippoRAG 2 and PropRAG code was run unchanged except for these fixes, each needed to run it end-to-end with a local 7B model (original files are kept beside the patched ones):
+
+- **Prediction dump (both).** `main.py` discarded the per-question output of `rag_qa`; predictions and metrics are now saved so that paired tests are possible.
+- **Non-fatal extraction failures (HippoRAG 2).** A handful of NER/triple failures among about 11k chunks aborted the run; as in the original HippoRAG release, they are logged and the chunk receives no entities. Indexes are rebuilt from scratch.
+- **Embedding model instance (PropRAG).** The embedding-model factory returned the Contriever class instead of an instance.
+- **Bounded retries (PropRAG).** With a 7B extractor, unbounded retry loops regenerated identical degenerate outputs indefinitely. They are bounded to 2,048 new tokens, 2 API attempts, 2 JSON-repair attempts and 1 regeneration; a passage that still fails yields no propositions (3.0% / 1.2% / 3.8% of passages on 2Wiki / MuSiQue / HotpotQA).
+- **Numeric entities (PropRAG).** Entities emitted as JSON numbers (e.g., years) are cast to strings before hashing.
+
+## Paper tables and figures → scripts
+
+| Result in the paper | Scripts |
+|---|---|
+| Reader runs, drafts and selection | `scripts/run_reader.sh`, `scripts/run_reader_xfam.sh`, `scripts/choose.py` |
+| Gate and Abstain2Draft evaluation, significance tests | `scripts/gate_explore.py`, `scripts/final_pvals.sh` |
+| Main comparison with HippoRAG 2 and PropRAG | `scripts/compare_baselines.py` |
+| LightRAG baseline | `scripts/lightrag_run.py`, `scripts/lightrag_eval.py` |
+| Reader sweep, figure of gain against reader EM | `scripts/final_pvals.sh`, `scripts/fig_scaling.py` |
+| Development-set grids | `scripts/dev_grid.py` |
+| Reader × drafter swap | `scripts/xfam_interaction.py` |
+| Equal-compute baselines, pooled drafter, SC-5 + BSD | `scripts/self_samples.py`, `scripts/make_pool.py`, `scripts/equal_compute.py`, `scripts/hybrid_explore.py` |
+| Token-matched vote, cost figure | `scripts/nomc_hybrid.py`, `scripts/fig_cost.py` |
+| Seed robustness, added-voter controls, Holm correction | `scripts/controls_offline.py` |
+| Full-evidence drafts (gate and adopted SC-5 + full-evidence vote) | `scripts/fullev_drafts.py`, `scripts/fullev_gated.py`, `scripts/fullev_extra.py` (jobs `67b`, `69`) |
+| Blind-spot statistics (rescue, echo) | `scripts/overlap.py` |
+| Gain decomposition, gate sensitivity, question types | `scripts/offline_analyses.py` |
+| Cost table | `scripts/cost_table.py` |
+| Case study, error analysis | `scripts/case_study.py`, `scripts/error_sample.py`, `scripts/error_stats.py` |
+| Truncation check | `scripts/truncation_check.py` |
+| Dense-retriever robustness | `jobs/67_dense_retriever.sh`, `scripts/dense_eval.py` |
+| Held-out reader Qwen3-8B | `jobs/70_qwen3_8b.sh`, `scripts/reader_post.py`, `scripts/paper_qwen3.sh` |
+| Distillation data and drafter training | `scripts/distill_data.py`, `scripts/train_drafter.py` |
 
 ## Citation
 
