@@ -33,7 +33,7 @@ All models are open and ungated on the Hugging Face Hub (Qwen2.5-3B/7B/14B-AWQ, 
 4. **Gate**: `python -m scripts.gate_explore [tag]` chooses the rule on development data and reports test once. `FIXED_RULE = (1, 0, "cot")` is the frozen global rule.
 5. **Cross-family / pooled drafter**: `scripts/run_reader_xfam.sh`, `python -m scripts.make_pool <root>`.
 6. **Equal compute**: `scripts/run_extra.sh` (reader samples, self-drafting), `python -m scripts.equal_compute <root>/results test`, `python -m scripts.hybrid_explore ...` (SC + BSD), `python -m scripts.sc17_compare ...` (16-sample self-consistency), `python -m scripts.eq_table` (all table numbers).
-7. **Analyses**: `scripts/offline_analyses.py`, `scripts/overlap.py` (rescue/echo), `scripts/cost_table.py`, `scripts/case_study.py`, `scripts/fig_scaling.py`, `scripts/fig_devgrid.py`, `scripts/fig_decomp.py`.
+7. **Analyses**: `scripts/offline_analyses.py`, `scripts/overlap.py` (rescue/echo), `scripts/cost_table.py`, `scripts/case_study.py`, `scripts/fig_scaling.py`, `scripts/fig_devgrid.py`, `scripts/fig_decomp.py`, `scripts/fig_errors.py`.
 8. **Graph-RAG baselines** (official HippoRAG 2 and PropRAG, unmodified except the documented patches): `scripts/hippo_patch.sh`, `scripts/proprag_patch.sh`, `scripts/baseline_patch*.sh`, `run_proprag.sh`.
 
 Every selection rule and hyperparameter is fixed on the development splits (`*_300_o1000`); test splits (`*_1000`) are evaluated once per configuration.
@@ -66,7 +66,7 @@ The official HippoRAG 2 and PropRAG code was run unchanged except for these fixe
 | Blind-spot statistics (rescue, echo) | `scripts/overlap.py` |
 | Gain decomposition (and its figure), gate sensitivity, question types | `scripts/offline_analyses.py`, `scripts/fig_decomp.py` |
 | Cost table | `scripts/cost_table.py` |
-| Case study, error analysis | `scripts/case_study.py`, `scripts/error_sample.py`, `scripts/error_stats.py` |
+| Case study, error analysis (and its figure) | `scripts/case_study.py`, `scripts/error_sample.py`, `scripts/error_stats.py`, `scripts/fig_errors.py` |
 | Truncation check | `scripts/truncation_check.py` |
 | Dense-retriever robustness | `jobs/67_dense_retriever.sh`, `scripts/dense_eval.py` |
 | Held-out reader Qwen3-8B | `jobs/70_qwen3_8b.sh`, `scripts/reader_post.py`, `scripts/paper_qwen3.sh` |
