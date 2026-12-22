@@ -33,7 +33,7 @@ All models are open and ungated on the Hugging Face Hub (Qwen2.5-3B/7B/14B-AWQ, 
 4. **Gate**: `python -m scripts.gate_explore [tag]` chooses the rule on development data and reports test once. `FIXED_RULE = (1, 0, "cot")` is the frozen global rule.
 5. **Cross-family / pooled drafter**: `scripts/run_reader_xfam.sh`, `python -m scripts.make_pool <root>`.
 6. **Equal compute**: `scripts/run_extra.sh` (reader samples, self-drafting), `python -m scripts.equal_compute <root>/results test`, `python -m scripts.hybrid_explore ...` (SC + BSD), `python -m scripts.sc17_compare ...` (16-sample self-consistency), `python -m scripts.eq_table` (all table numbers).
-7. **Analyses**: `scripts/offline_analyses.py`, `scripts/overlap.py` (rescue/echo), `scripts/cost_table.py`, `scripts/case_study.py`, `scripts/fig_scaling.py`.
+7. **Analyses**: `scripts/offline_analyses.py`, `scripts/overlap.py` (rescue/echo), `scripts/cost_table.py`, `scripts/case_study.py`, `scripts/fig_scaling.py`, `scripts/fig_devgrid.py`, `scripts/fig_decomp.py`.
 8. **Graph-RAG baselines** (official HippoRAG 2 and PropRAG, unmodified except the documented patches): `scripts/hippo_patch.sh`, `scripts/proprag_patch.sh`, `scripts/baseline_patch*.sh`, `run_proprag.sh`.
 
 Every selection rule and hyperparameter is fixed on the development splits (`*_300_o1000`); test splits (`*_1000`) are evaluated once per configuration.
@@ -57,14 +57,14 @@ The official HippoRAG 2 and PropRAG code was run unchanged except for these fixe
 | Main comparison with HippoRAG 2 and PropRAG | `scripts/compare_baselines.py` |
 | LightRAG baseline | `scripts/lightrag_run.py`, `scripts/lightrag_eval.py` |
 | Reader sweep, figure of gain against reader EM | `scripts/final_pvals.sh`, `scripts/fig_scaling.py` |
-| Development-set grids | `scripts/dev_grid.py` |
+| Development-set grids, gate-setting heatmap | `scripts/dev_grid.py`, `scripts/fig_devgrid.py` |
 | Reader × drafter swap | `scripts/xfam_interaction.py` |
 | Equal-compute baselines, pooled drafter, SC-5 + BSD | `scripts/self_samples.py`, `scripts/make_pool.py`, `scripts/equal_compute.py`, `scripts/hybrid_explore.py` |
 | Token-matched vote, cost figure | `scripts/nomc_hybrid.py`, `scripts/fig_cost.py` |
 | Seed robustness, added-voter controls, Holm correction | `scripts/controls_offline.py` |
 | Full-evidence drafts (gate and adopted SC-5 + full-evidence vote) | `scripts/fullev_drafts.py`, `scripts/fullev_gated.py`, `scripts/fullev_extra.py` (jobs `67b`, `69`) |
 | Blind-spot statistics (rescue, echo) | `scripts/overlap.py` |
-| Gain decomposition, gate sensitivity, question types | `scripts/offline_analyses.py` |
+| Gain decomposition (and its figure), gate sensitivity, question types | `scripts/offline_analyses.py`, `scripts/fig_decomp.py` |
 | Cost table | `scripts/cost_table.py` |
 | Case study, error analysis | `scripts/case_study.py`, `scripts/error_sample.py`, `scripts/error_stats.py` |
 | Truncation check | `scripts/truncation_check.py` |
