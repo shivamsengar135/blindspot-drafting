@@ -1,26 +1,26 @@
 """Error-analysis chart: 99 hand-labelled wrong answers of the Qwen2.5-7B reader (33 per test set). For each error type,
-the number of errors, how many some cross-family draft answers exactly right, and how many SC-5 + subset drafts fixes.
-Numbers from runs/error_stats.txt (scripts/error_stats.py).
+the number of errors, how many some full-evidence cross-family draft answers exactly right, and how many BSD-Vote fixes.
+Numbers from runs/error_stats_vote.txt (scripts/error_stats_vote.py; updated 2026-12-24 from SC-5 + subset drafts).
 Usage: python -m scripts.fig_errors  ->  paper/fig_errors.pdf / .png"""
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-# type: (errors, some draft right, fixed by SC-5 + subset drafts)
+# type: (errors, some full-evidence draft right, fixed by BSD-Vote)
 D = {
-    "Surface / granularity": (26, 8, 3),
-    "Wrong bridge entity": (23, 4, 1),
-    "Abstention": (22, 3, 2),
-    "Comparison / yes-no": (9, 8, 0),
-    "Answer type": (9, 5, 3),
-    "Wrong date or number": (6, 0, 0),
+    "Surface / granularity": (26, 12, 6),
+    "Wrong bridge entity": (23, 2, 0),
+    "Abstention": (22, 4, 3),
+    "Comparison / yes-no": (9, 6, 2),
+    "Answer type": (9, 6, 3),
+    "Wrong date or number": (6, 1, 0),
     "Questionable gold": (3, 0, 0),
     "Malformed output": (1, 1, 1),
 }
 INK, MUTED = "#1f2328", "#6e7781"
 COLS = ("#c9d1d9", "#2a6fdb", "#d9730d")
-LABELS = ("errors", "some draft right", "fixed by SC-5 + subset drafts")
+LABELS = ("errors", "some draft right", "fixed by BSD-Vote")
 plt.rcParams.update({"font.family": "serif", "font.serif": ["STIXGeneral"], "mathtext.fontset": "stix"})
 
 fig, ax = plt.subplots(figsize=(3.5, 2.45))
