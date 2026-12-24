@@ -68,6 +68,7 @@ The official HippoRAG 2 and PropRAG code was run unchanged except for these fixe
 | Cost table | `scripts/cost_table.py` |
 | Case study, error analysis (and its figure) | `scripts/case_study.py`, `scripts/error_sample.py`, `scripts/error_stats.py`, `scripts/fig_errors.py` |
 | Truncation check | `scripts/truncation_check.py` |
+| Holm correction for the gate sweep (all and complete outputs) | `scripts/gate_holm.py` |
 | Dense-retriever robustness | `jobs/67_dense_retriever.sh`, `scripts/dense_eval.py` |
 | Held-out reader Qwen3-8B | `jobs/70_qwen3_8b.sh`, `scripts/reader_post.py`, `scripts/paper_qwen3.sh` |
 | Distillation data and drafter training | `scripts/distill_data.py`, `scripts/train_drafter.py` |
