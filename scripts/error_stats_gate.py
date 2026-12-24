@@ -32,3 +32,14 @@ for t, n in tot.most_common():
     print(f"{NAME[t]:34s} {n:3d} " + " ".join(f"{fix[tag][t]:12d}" for tag in TAGS))
 print(f"{'all':34s} {sum(tot.values()):3d} " + " ".join(f"{sum(fix[tag].values()):12d}" for tag in TAGS))
 print("missing ids:", dict(miss))
+
+# Qwen2.5-7B, all 2Wiki test questions, per question type (reconciles the sample with Section V-J; added 2026-12-24)
+QT = {json.loads(l)["id"]: json.loads(l).get("type", "?") for l in open("runs/index/2wiki_1000/questions.jsonl", encoding="utf-8")}
+agg = {}
+for c, f, d in data[("2wiki_1000", "_comp")].values():
+    s = agg.setdefault(QT.get(c["id"], "?"), [0, 0, 0, 0, 0])
+    a, b = em(G.a2d(c, f, d), c["gold"]), em(G.rule(c, f, d, 1, 0, "cot"), c["gold"])
+    s[0] += 1; s[1] += a; s[2] += b; s[3] += int(b > a); s[4] += int(a > b)
+for t, (n, a, b, fx, br) in agg.items():
+    print(f"Qwen2.5-7B 2Wiki {t:18s} n={n} A2D {100 * a / n:.1f} gate {100 * b / n:.1f} gain {100 * (b - a) / n:+.1f} "
+          f"fixes {fx} breaks {br}")
