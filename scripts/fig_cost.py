@@ -54,7 +54,7 @@ for ax, n in zip(axes, G.TEST):
 axes[0].set_ylabel("Test EM (%)", fontsize=8, color=INK)
 handles = [plt.Line2D([], [], color=c, lw=2, marker="o", ms=4.5, mec="white", label=r) for r, _, c in READERS]
 handles += [plt.Line2D([], [], color=MUTED, lw=0, marker="o", ms=4.5, label="SC-5/9/13/17"),
-            plt.Line2D([], [], color=MUTED, lw=0, marker="*", ms=9, label="SC-5 + full-ev. drafts")]
+            plt.Line2D([], [], color=MUTED, lw=0, marker="*", ms=9, label="BSD-Vote")]
 fig.legend(handles=handles, loc="upper center", ncol=5, fontsize=7, frameon=False, bbox_to_anchor=(0.5, 1.02))
 fig.tight_layout(rect=(0, 0, 1, 0.9))
 for ext in ("pdf", "png"):

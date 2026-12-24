@@ -1,5 +1,5 @@
 """Error-analysis chart: 99 hand-labelled wrong answers of the Qwen2.5-7B reader (33 per test set). For each error type,
-the number of errors, how many some cross-family draft answers exactly right, and how many SC-5 + BSD fixes.
+the number of errors, how many some cross-family draft answers exactly right, and how many SC-5 + subset drafts fixes.
 Numbers from runs/error_stats.txt (scripts/error_stats.py).
 Usage: python -m scripts.fig_errors  ->  paper/fig_errors.pdf / .png"""
 import matplotlib
@@ -7,7 +7,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-# type: (errors, some draft right, fixed by SC-5 + BSD)
+# type: (errors, some draft right, fixed by SC-5 + subset drafts)
 D = {
     "Surface / granularity": (26, 8, 3),
     "Wrong bridge entity": (23, 4, 1),
@@ -20,7 +20,7 @@ D = {
 }
 INK, MUTED = "#1f2328", "#6e7781"
 COLS = ("#c9d1d9", "#2a6fdb", "#d9730d")
-LABELS = ("errors", "some draft right", "fixed by SC-5 + BSD")
+LABELS = ("errors", "some draft right", "fixed by SC-5 + subset drafts")
 plt.rcParams.update({"font.family": "serif", "font.serif": ["STIXGeneral"], "mathtext.fontset": "stix"})
 
 fig, ax = plt.subplots(figsize=(3.5, 2.45))
