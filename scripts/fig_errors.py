@@ -29,13 +29,13 @@ for r, (name, vals) in enumerate(D.items()):
     for k, v in enumerate(vals):
         y = r + (k - 1) * H
         ax.barh(y, v, height=H * 0.92, color=COLS[k], edgecolor="white", lw=0.6)
-        ax.text(v + 0.4, y, str(v), va="center", ha="left", fontsize=5.8, color=INK)
+        ax.text(v + 0.4, y, str(v), va="center", ha="left", fontsize=6.0, color=INK)
 ax.set_yticks(range(len(D)))
-ax.set_yticklabels(list(D), fontsize=6.8, color=INK)
+ax.set_yticklabels(list(D), fontsize=7.6, color=INK)
 ax.set_ylim(len(D) - 0.5, -0.9)
 ax.set_xlim(0, 29)
 ax.set_xticks([0, 5, 10, 15, 20, 25])
-ax.set_xlabel("Wrong reader answers (of 99 labelled)", fontsize=6.8, color=INK)
+ax.set_xlabel("Wrong reader answers (of 99 labelled)", fontsize=7.6, color=INK)
 ax.tick_params(axis="x", colors=MUTED, labelsize=6, length=2)
 ax.tick_params(axis="y", length=0, pad=2)
 for s in ("top", "right", "left"):
@@ -44,7 +44,7 @@ ax.spines["bottom"].set_color(MUTED)
 ax.grid(axis="x", color="#e6eaef", lw=0.5)
 ax.set_axisbelow(True)
 handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in COLS]
-ax.legend(handles, LABELS, fontsize=6, ncol=3, frameon=False, loc="lower center", bbox_to_anchor=(0.38, 0.985),
+ax.legend(handles, LABELS, fontsize=6.8, ncol=3, frameon=False, loc="lower center", bbox_to_anchor=(0.38, 0.985),
           handlelength=1.0, columnspacing=0.9, handletextpad=0.4)
 fig.tight_layout(pad=0.3)
 for ext in ("pdf", "png"):

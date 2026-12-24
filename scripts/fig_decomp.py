@@ -33,19 +33,19 @@ for y, n in zip(ypos, names):
     ax.barh(y, fx, height=H, color=FIX, edgecolor="white", lw=1.0)
     ax.barh(y, same, left=fx, height=H, color=SAME, edgecolor="white", lw=1.0)
     ax.barh(y, br, left=fx + same, height=H, color=BROKE, edgecolor="white", lw=1.0)
-    ax.text(fx / 2, y, str(fx), ha="center", va="center", fontsize=6, color="white")
-    ax.text(fx + same + br / 2, y, str(br), ha="center", va="center", fontsize=6, color=INK)
+    ax.text(fx / 2, y, str(fx), ha="center", va="center", fontsize=6.8, color="white")
+    ax.text(fx + same + br / 2, y, str(br), ha="center", va="center", fontsize=6.8, color=INK)
     prec = 100 * fx / (fx + br)
-    ax.text(655, y, f"{prec:.0f}%", ha="right", va="center", fontsize=6.5, color=INK)
-    ax.text(735, y, f"{g:+.2f}", ha="right", va="center", fontsize=6.5, color=INK)
-ax.text(655, -0.85, "prec.", ha="right", va="center", fontsize=6.5, color=MUTED)
-ax.text(735, -0.85, "gain", ha="right", va="center", fontsize=6.5, color=MUTED)
+    ax.text(655, y, f"{prec:.0f}%", ha="right", va="center", fontsize=7.3, color=INK)
+    ax.text(735, y, f"{g:+.2f}", ha="right", va="center", fontsize=7.3, color=INK)
+ax.text(655, -0.85, "prec.", ha="right", va="center", fontsize=7.3, color=MUTED)
+ax.text(735, -0.85, "gain", ha="right", va="center", fontsize=7.3, color=MUTED)
 ax.set_yticks(ypos)
-ax.set_yticklabels(names, fontsize=6.8, color=INK)
+ax.set_yticklabels(names, fontsize=7.6, color=INK)
 ax.set_ylim(ypos[-1] + 0.6, -1.3)
 ax.set_xlim(0, 740)
 ax.set_xticks([0, 100, 200, 300, 400, 500])
-ax.set_xlabel("Overridden non-abstaining answers (of 3,000)", fontsize=6.8, color=INK)
+ax.set_xlabel("Overridden non-abstaining answers (of 3,000)", fontsize=7.6, color=INK)
 ax.tick_params(axis="x", colors=MUTED, labelsize=6, length=2)
 ax.tick_params(axis="y", length=0, pad=2)
 for s in ("top", "right", "left"):
@@ -53,7 +53,7 @@ for s in ("top", "right", "left"):
 ax.spines["bottom"].set_color(MUTED)
 ax.spines["bottom"].set_bounds(0, 500)
 handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in (FIX, SAME, BROKE)]
-ax.legend(handles, ["fixed (wrong$\\to$right)", "no EM change", "broke (right$\\to$wrong)"], fontsize=6,
+ax.legend(handles, ["fixed (wrong$\\to$right)", "no EM change", "broke (right$\\to$wrong)"], fontsize=6.8,
           ncol=3, frameon=False, loc="lower center", bbox_to_anchor=(0.45, 1.0), handlelength=1.0,
           columnspacing=0.9, handletextpad=0.4)
 fig.tight_layout(pad=0.3)

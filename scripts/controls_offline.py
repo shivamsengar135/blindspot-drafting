@@ -138,6 +138,11 @@ def part_b():
                 if k != "BSD drafts (subsets)":
                     line += f" (BSD-this {P(b) - P(v):+.1f}, p={G.boot([u - t for u, t in zip(b, v)]):.3f})"
             print(line)
+            # full-evidence drafts (the BSD-Vote drafts) against the dev-chosen second 7B reader (added 2026-12-24)
+            if sev and "3B full-evidence drafts" in res:
+                fu, sv = res["3B full-evidence drafts"], res[pb]
+                print(f"      full-evidence vs {pb}: {P(fu) - P(sv):+.1f} EM, "
+                      f"p(full > 7B)={G.boot([u - t for u, t in zip(fu, sv)]):.3f}")
 
 
 def part_c():

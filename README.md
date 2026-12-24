@@ -70,6 +70,7 @@ The official HippoRAG 2 and PropRAG code was run unchanged except for these fixe
 | Truncation check | `scripts/truncation_check.py` |
 | Holm correction for the gate sweep (all and complete outputs) | `scripts/gate_holm.py` |
 | BSD-Vote diagnostics: rescue correlation, truncation, overruling | `scripts/vote_diag.py` |
+| BSD-Vote weight sensitivity (development data only) | `scripts/vote_weights_dev.py` |
 | Dense-retriever robustness | `jobs/67_dense_retriever.sh`, `scripts/dense_eval.py` |
 | Held-out reader Qwen3-8B | `jobs/70_qwen3_8b.sh`, `scripts/reader_post.py`, `scripts/paper_qwen3.sh` |
 | Distillation data and drafter training | `scripts/distill_data.py`, `scripts/train_drafter.py` |

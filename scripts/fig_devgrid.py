@@ -40,26 +40,26 @@ for r, y in enumerate(ypos):
         ax.add_patch(Rectangle((c, y), 1, 1, facecolor=face, edgecolor="white", lw=1.0))
         is_best = c > 0 and em[r, c] == best
         txt_col = "white" if (not np.isnan(g) and g > 3.2) else INK
-        ax.text(c + 0.5, y + 0.52, f"{em[r, c]:.1f}", ha="center", va="center", fontsize=6.3, color=txt_col,
+        ax.text(c + 0.5, y + 0.52, f"{em[r, c]:.1f}", ha="center", va="center", fontsize=7.1, color=txt_col,
                 fontweight="bold" if is_best else "normal")
 # outline the frozen rule (1,0)
 ax.add_patch(Rectangle((1, 0), 1, ypos[-1] + 1, fill=False, edgecolor=ACCENT, lw=1.4))
 ax.set_xlim(0, len(COLS))
 ax.set_ylim(ypos[-1] + 1, 0)
 ax.set_xticks([c + 0.5 for c in range(len(COLS))])
-ax.set_xticklabels(COLS, fontsize=6.5, color=INK)
+ax.set_xticklabels(COLS, fontsize=7.3, color=INK)
 ax.xaxis.tick_top()
 ax.set_yticks([y + 0.5 for y in ypos])
-ax.set_yticklabels(names, fontsize=6.8, color=INK)
+ax.set_yticklabels(names, fontsize=7.6, color=INK)
 ax.tick_params(length=0, pad=2)
 for s in ax.spines.values():
     s.set_visible(False)
-ax.text(1.5, ypos[-1] + 1.45, "frozen rule", ha="center", va="top", fontsize=6.3, color=ACCENT)
+ax.text(1.5, ypos[-1] + 1.45, "frozen rule", ha="center", va="top", fontsize=7.1, color=ACCENT)
 sm = plt.cm.ScalarMappable(cmap=cmap, norm=plt.Normalize(0, 5))
 cb = fig.colorbar(sm, ax=ax, fraction=0.035, pad=0.02, ticks=[0, 1, 2, 3, 4, 5])
 cb.ax.tick_params(labelsize=6, colors=MUTED, length=2)
 cb.outline.set_visible(False)
-cb.set_label("EM gain over A2D (pts)", fontsize=6.3, color=INK)
+cb.set_label("EM gain over A2D (pts)", fontsize=7.1, color=INK)
 fig.tight_layout(pad=0.3)
 for ext in ("pdf", "png"):
     fig.savefig(f"paper/fig_devgrid.{ext}", dpi=300)
